@@ -170,10 +170,15 @@ Iconos de línea propios (macro `icono`), 24×24, trazo 1.75, extremos redondead
 
 ## 7. Movimiento
 
-- Entrada única del primer bloque al cargar: cada hijo de `[data-enter]` sube 16 px y aparece en 0.7 s, escalonado 70 ms; la foto pasa de escala 1.06 a 1 en 1.4 s; la burbuja llega a los 0.8 s. Nunca deja texto oculto.
-- Transiciones de 0.18–0.25 s con `cubic-bezier(0.2, 0.7, 0.2, 1)`; zoom de foto 0.6 s.
-- Sin animaciones al hacer scroll, sin carruseles, sin bucles.
-- `prefers-reduced-motion: reduce` anula transiciones y animaciones.
+Curvas únicas en `:root`: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` para todo lo que entra o responde, y `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` para lo que se desplaza dentro de la pantalla. Nunca `ease-in` en la interfaz, nunca `transition: all`, nunca `scale(0)`. Solo se animan `transform` y `opacity`; la única excepción es la altura de la FAQ.
+
+- **Entrada del primer bloque**, una vez al cargar y por jerarquía: el titular sube 14 px en 600 ms; la entradilla y los botones suben 8 px en 500 ms a los 110 y 200 ms; la miga de pan solo aparece (400 ms). La foto se asienta de 1.04 a 1 en 900 ms. La burbuja de WhatsApp llega a los 650 ms, en 400 ms, desde 12 px y escala 0.9.
+- **Al pulsar** (también en táctil): botones a `scale(0.97)`, tarjetas a 0.985 y burbuja a 0.94, en 160 ms.
+- **Al pasar el ratón**, solo con `(hover: hover) and (pointer: fine)` (Tailwind con `hoverOnlyWhenSupported`): tarjeta sube 3 px (200 ms), foto escala 1.03 (300 ms), flecha avanza 3 px y la burbuja muestra su etiqueta (180 ms). Los colores cambian en 150 ms con `ease`.
+- **FAQ**: la respuesta se abre y se cierra midiendo la altura el navegador (`::details-content` con `interpolate-size`), 200 ms; donde no se admite, se abre sin animación.
+- **Menú del móvil y avisos del formulario**: aparecen con `@starting-style` en 200 ms (opacidad y 4–6 px); al cerrar desaparecen al instante. Son transiciones, así que se pueden interrumpir.
+- Desplazamiento suave a los anclajes (`#contacto`) salvo con movimiento reducido. Sin animaciones al hacer scroll, sin carruseles, sin bucles.
+- `prefers-reduced-motion: reduce`: se quitan desplazamientos, escalas y la entrada de la foto; se mantienen fundidos de 150–200 ms para que nada aparezca de golpe.
 
 ## 8. Accesibilidad
 

@@ -13,11 +13,22 @@
 
 @layer base {
   /* Al saltar a una sección (#contacto…) deja hueco para la cabecera fija */
+  /* Curvas de movimiento de toda la web: salida suave para entrar y responder,
+     ease-in-out solo para lo que se desplaza dentro de la pantalla */
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
   html {
     scroll-padding-top: 6rem;
     scrollbar-color: theme('colors.primary.DEFAULT') theme('colors.surface');
     -webkit-text-size-adjust: 100%;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  /* En el móvil: sin retraso de doble toque en lo que se pulsa */
+  a, button, summary, label, select { touch-action: manipulation; }
 
   /* Foco del teclado bien visible en toda la web */
   :focus-visible { outline: 3px solid theme('colors.primary.DEFAULT'); outline-offset: 3px; }
@@ -89,18 +100,20 @@
   /* Botones: grandes y claros. El naranja es solo para pedir presupuesto. */
   .btn {
     @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-lg px-6 text-[1.0625rem] font-semibold;
-    transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:active { transform: translateY(1px); }
+  .btn:active { transform: scale(0.97); }
   .btn-cta { @apply btn bg-accent text-ink hover:bg-accent-dark; box-shadow: 0 6px 18px -8px rgb(224 120 19 / 0.7); }
   .btn-primary { @apply btn bg-primary text-white hover:bg-primary-dark; }
   .btn-secondary { @apply btn border-2 border-primary/25 bg-white text-primary hover:border-primary; }
   .btn-light { @apply btn border-2 border-white/70 text-white hover:border-white hover:bg-white/10; }
 
   /* Flecha que avanza 3 px con su enlace o botón */
-  .m-arrow { transition: transform 0.18s ease; }
-  a:hover .m-arrow, .btn:hover .m-arrow { transform: translateX(3px); }
+  .m-arrow { transition: transform 160ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .m-arrow, .btn:hover .m-arrow { transform: translateX(3px); }
+  }
 
   /* Enlaces sueltos (menú, tarjetas, pie): el subrayado aparece al pasar el ratón */
   .link {
@@ -108,21 +121,29 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
     text-decoration-color: transparent;
-    transition: text-decoration-color 0.2s ease, color 0.18s ease;
+    transition: text-decoration-color 150ms ease, color 150ms ease;
   }
-  .link:hover, a:hover > .link, button:hover > .link, [aria-current="page"] > .link { text-decoration-color: currentColor; }
+  [aria-current="page"] > .link { text-decoration-color: currentColor; }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover, a:hover > .link, button:hover > .link { text-decoration-color: currentColor; }
+  }
   /* Enlaces dentro de un párrafo: subrayados siempre */
   .link-text { @apply text-primary underline decoration-2 underline-offset-[0.2em] hover:text-primary-dark; }
 
   /* Tarjetas y marcos de foto */
   .card { @apply rounded-2xl border border-line bg-white; }
   a.card {
-    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms ease, border-color 150ms ease;
   }
-  a.card:hover { transform: translateY(-3px); border-color: theme('colors.primary.DEFAULT / 30%'); box-shadow: 0 18px 40px -24px rgb(15 27 45 / 0.45); }
+  a.card:active { transform: scale(0.985); }
   .frame { @apply overflow-hidden rounded-2xl bg-surface; }
-  .frame > img { @apply h-full w-full object-cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  a:hover .frame > img, a.frame:hover > img { transform: scale(1.04); }
+  .frame > img { @apply h-full w-full object-cover; transition: transform 300ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    a.card:hover { transform: translateY(-3px); border-color: theme('colors.primary.DEFAULT / 30%'); box-shadow: 0 18px 40px -24px rgb(15 27 45 / 0.45); }
+    a.card:hover:active { transform: translateY(-3px) scale(0.985); }
+    a:hover .frame > img, a.frame:hover > img { transform: scale(1.03); }
+  }
 
   /* Icono en un círculo azul claro (franja de confianza y ventajas) */
   .icono { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky text-primary; }
@@ -151,9 +172,17 @@
     @apply flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-ink;
   }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary .mas { @apply h-6 w-6 shrink-0 text-primary; transition: transform 0.25s ease; }
+  .faq summary .mas { @apply h-6 w-6 shrink-0 text-primary; transition: transform 200ms var(--ease-out); }
   .faq details[open] summary .mas { transform: rotate(45deg); }
   .faq details > div { @apply pb-6 pr-10; }
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: height 200ms var(--ease-out), opacity 200ms var(--ease-out), content-visibility 200ms allow-discrete;
+  }
+  .faq details[open]::details-content { height: auto; opacity: 1; }
 
   /* Formularios */
   .field {
@@ -180,48 +209,71 @@
   .wa-burbuja .circulo {
     @apply flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white;
     box-shadow: 0 10px 28px -8px rgb(7 94 84 / 0.6);
-    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 160ms var(--ease-out);
   }
-  .wa-burbuja:hover .circulo { transform: scale(1.06); }
+  .wa-burbuja { -webkit-tap-highlight-color: transparent; }
+  .wa-burbuja:active .circulo { transform: scale(0.94); }
   .wa-burbuja .etiqueta {
     @apply hidden rounded-full bg-white px-4 py-2 text-base font-semibold text-ink md:block;
     box-shadow: 0 8px 24px -12px rgb(15 27 45 / 0.5);
     opacity: 0;
-    transform: translateX(8px);
-    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translateX(6px) scale(0.97);
+    transform-origin: right center;
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
     pointer-events: none;
   }
-  .wa-burbuja:hover .etiqueta, .wa-burbuja:focus-visible .etiqueta { opacity: 1; transform: none; }
+  .wa-burbuja:focus-visible .etiqueta { opacity: 1; transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .wa-burbuja:hover .circulo { transform: scale(1.05); }
+    .wa-burbuja:hover:active .circulo { transform: scale(0.97); }
+    .wa-burbuja:hover .etiqueta { opacity: 1; transform: none; }
+  }
+
+  /* Menú del móvil y avisos del formulario: aparecen con una transición corta
+     (se puede interrumpir; al cerrar desaparecen al instante) */
+  @media (max-width: 1023px) {
+    #menu-principal:not(.hidden) { transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out); }
+    @starting-style { #menu-principal:not(.hidden) { opacity: 0; translate: 0 -6px; } }
+  }
+  [data-form-estado]:not(.hidden) { transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out); }
+  @starting-style { [data-form-estado]:not(.hidden) { opacity: 0; translate: 0 4px; } }
 }
 
-/* Entrada del primer bloque: una sola vez, al cargar. Nunca deja texto oculto. */
+/* Entrada del primer bloque: una sola vez, al cargar.
+   El titular manda; la entradilla y los botones llegan justo detrás; la miga solo aparece.
+   La foto se asienta despacio de fondo y la burbuja de WhatsApp llega cuando ya se ha leído el titular. */
 @keyframes entra {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(var(--desde, 12px)); }
   to { opacity: 1; transform: none; }
 }
+@keyframes aparece {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes entra-foto {
-  from { transform: scale(1.06); }
+  from { transform: scale(1.04); }
   to { transform: none; }
 }
 @keyframes llega-burbuja {
-  from { opacity: 0; transform: translateY(24px) scale(0.8); }
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
   to { opacity: 1; transform: none; }
 }
-[data-enter] > * { animation: entra 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-[data-enter] > *:nth-child(2) { animation-delay: 0.07s; }
-[data-enter] > *:nth-child(3) { animation-delay: 0.14s; }
-[data-enter] > *:nth-child(4) { animation-delay: 0.21s; }
-[data-enter] > *:nth-child(5) { animation-delay: 0.28s; }
-[data-enter-foto] > img { animation: entra-foto 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.wa-burbuja { animation: llega-burbuja 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both; }
+[data-enter] > * { --desde: 8px; animation: entra 500ms var(--ease-out) 110ms both; }
+[data-enter] > h1 { --desde: 14px; animation-duration: 600ms; animation-delay: 0ms; }
+[data-enter] > nav { animation: aparece 400ms ease 0ms both; }
+[data-enter] > div:last-child:not(:first-child) { animation-delay: 200ms; }
+[data-enter-foto] > img { animation: entra-foto 900ms var(--ease-out) both; }
+.wa-burbuja { animation: llega-burbuja 400ms var(--ease-out) 650ms both; }
 
-/* Respeta a quien pide menos animación en su sistema */
+/* Menos movimiento si el sistema lo pide: se quitan desplazamientos y escalas,
+   pero se mantienen los fundidos cortos para que nada aparezca de golpe */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-  }
+  [data-enter] > *, [data-enter] > h1, .wa-burbuja { animation: aparece 200ms ease 0ms both; }
+  [data-enter-foto] > img { animation: none; }
+  .btn, a.card, .frame > img, .m-arrow, .wa-burbuja .circulo, .wa-burbuja .etiqueta,
+  .btn:active, a.card:active, a.card:hover, a:hover .frame > img, a:hover .m-arrow, .btn:hover .m-arrow,
+  .wa-burbuja:hover .circulo, .wa-burbuja:active .circulo { transform: none !important; }
+  .faq summary .mas { transition: none; }
+  .faq details::details-content { transition: opacity 150ms ease, content-visibility 150ms allow-discrete; }
+  #menu-principal:not(.hidden), [data-form-estado]:not(.hidden) { translate: none !important; }
 }

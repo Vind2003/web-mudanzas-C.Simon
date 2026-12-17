@@ -47,10 +47,12 @@
     "whatsapp": "0 10px 28px -8px rgb(7 94 84 / 0.6)"
   },
   "motion": {
-    "ease": "cubic-bezier(0.2, 0.7, 0.2, 1)",
-    "enterEase": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "durations": { "control": "0.18s", "card": "0.25s", "photoZoom": "0.6s", "enter": "0.7s", "enterPhoto": "1.4s" },
-    "reducedMotion": "all transitions and animations collapsed to 0.01ms"
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easeInOut": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "durations": { "press": "160ms", "color": "150ms", "tooltip": "180ms", "card": "200ms", "faq": "200ms", "menu": "200ms", "photoZoom": "300ms", "enterTitle": "600ms", "enterSupport": "500ms", "enterPhoto": "900ms", "whatsappArrive": "400ms" },
+    "press": { "button": "scale(0.97)", "card": "scale(0.985)", "whatsapp": "scale(0.94)" },
+    "hoverGate": "(hover: hover) and (pointer: fine)",
+    "reducedMotion": "no transforms; opacity fades of 150-200ms kept"
   },
   "components": {
     "btn-cta": { "bg": "accent", "fg": "ink", "hover": "accent-dark", "use": "quote request only" },

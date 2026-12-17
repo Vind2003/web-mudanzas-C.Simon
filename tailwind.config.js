@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Los efectos hover: solo con ratón; en pantallas táctiles no se quedan pegados
+  future: { hoverOnlyWhenSupported: true },
   content: ['./src/**/*.njk', './js/**/*.js'],
   theme: {
     extend: {
