@@ -103,32 +103,31 @@
     });
   }
 
-  // Formulario de presupuesto: valida, pasa el filtro antispam y abre WhatsApp con el
-  // mensaje ya escrito. No se envía nada a ningún servidor: el cliente pulsa "Enviar"
-  // en su propio WhatsApp, así que un robot no puede hacernos llegar mensajes.
+  // Formulario de presupuesto: valida y abre WhatsApp (o el correo) con el mensaje ya escrito.
+  // No se envía nada a ningún servidor: el cliente pulsa "Enviar" en su propia aplicación.
+  // Por eso no hay filtro antispam (un robot no puede hacernos llegar nada) y por eso nunca
+  // se dice que la solicitud se ha recibido: la web no puede saberlo.
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     form.noValidate = true; // sin JS se usa la validación del navegador
     var estado = form.querySelector('[data-form-estado]');
     var campos = form.querySelectorAll('input[required], textarea[required]');
-    var inicio = Date.now();
-    var tecleado = false;
-    form.addEventListener('input', function () { tecleado = true; });
+    var botonCorreo = form.querySelector('[data-form-correo]');
 
-    function mensaje(campo) {
-      var v = campo.validity;
-      if (v.valueMissing) return campo.type === 'checkbox' ? 'Debes aceptar la política de privacidad.' : 'Este campo es obligatorio.';
-      if (v.tooLong) return 'El texto es demasiado largo.';
-      return '';
+    // Un campo relleno solo con espacios cuenta como vacío
+    function error(campo) {
+      if (campo.type === 'checkbox') return campo.checked ? '' : 'Debes aceptar la política de privacidad.';
+      if (!campo.value.trim()) return campo.getAttribute('data-error') || 'Este campo es obligatorio.';
+      return campo.validity.tooLong ? 'El texto es demasiado largo.' : '';
     }
 
-    function marcar(campo, texto) {
-      var error = document.getElementById(campo.id + '-error');
-      if (texto === undefined) texto = campo.checkValidity() ? '' : mensaje(campo);
+    function marcar(campo) {
+      var texto = error(campo);
+      var aviso = document.getElementById(campo.id + '-error');
       campo.setAttribute('aria-invalid', texto ? 'true' : 'false');
-      if (error) {
-        error.textContent = texto;
-        error.classList.toggle('hidden', !texto);
-        if (texto) campo.setAttribute('aria-describedby', error.id); else campo.removeAttribute('aria-describedby');
+      if (aviso) {
+        aviso.textContent = texto;
+        aviso.classList.toggle('hidden', !texto);
+        if (texto) campo.setAttribute('aria-describedby', aviso.id); else campo.removeAttribute('aria-describedby');
       }
       return !texto;
     }
@@ -140,75 +139,92 @@
       });
     });
 
-    function mostrarEstado(ok, html) {
-      estado.className = 'rounded-lg p-4 text-base ' + (ok ? 'bg-green-50 text-green-900 border border-green-200' : 'bg-red-50 text-red-900 border border-red-200');
-      estado.setAttribute('role', ok ? 'status' : 'alert');
-      estado.innerHTML = html;
-      estado.focus();
-    }
-
-    // Filtro antispam. Devuelve un motivo si el envío parece de un robot o es basura.
-    var ENLACE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|ru|xyz|top|info|biz|io|site|online|shop)\b)/i;
-    var ETIQUETA_HTML = /<[^>]+>|\[url|\[link/i;
-    var PALABRAS = /\b(viagra|casino|crypto|bitcoin|forex|loan|seo services|backlinks?|porn|escort|betting)\b/i;
-    function filtrar(nombre, detalles) {
-      if (form.querySelector('[data-trampa]').value) return 'robot';
-      if (!tecleado || Date.now() - inicio < 4000) return 'robot';
-      var texto = nombre + ' ' + detalles;
-      if (ENLACE.test(texto) || ETIQUETA_HTML.test(texto) || PALABRAS.test(texto)) return 'contenido';
-      if (!/\p{L}.*\p{L}/u.test(nombre)) return 'nombre';
-      if (detalles.replace(/\s/g, '').length < 10) return 'corto';
-      if (/(.)\1{7,}/.test(texto)) return 'contenido';
-      // Como mucho 3 mensajes cada 10 minutos desde el mismo navegador
-      try {
-        var ahora = Date.now();
-        var envios = JSON.parse(localStorage.getItem('wa-envios') || '[]').filter(function (t) { return ahora - t < 600000; });
-        if (envios.length >= 3) return 'limite';
-        envios.push(ahora);
-        localStorage.setItem('wa-envios', JSON.stringify(envios));
-      } catch (err) { /* sin almacenamiento: no se limita */ }
-      return '';
-    }
-
-    function componer() {
-      var lineas = ['Hola, quiero pedir presupuesto desde la web.', '', '*Servicio:* ' + form.getAttribute('data-wa-asunto')];
+    // Los asteriscos son la negrita de WhatsApp; en el correo y al copiar sobran
+    function componer(negrita) {
+      var m = negrita ? '*' : '';
+      var lineas = ['Hola, quiero pedir presupuesto desde la web.', '', m + 'Servicio:' + m + ' ' + form.getAttribute('data-wa-asunto')];
       form.querySelectorAll('[data-wa]').forEach(function (campo) {
         var valor = campo.value.trim();
-        if (valor) lineas.push('*' + campo.getAttribute('data-wa') + ':* ' + valor);
+        if (valor) lineas.push(m + campo.getAttribute('data-wa') + ':' + m + ' ' + valor);
       });
       return lineas.join('\n');
     }
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    function abrirWhatsApp() {
+      var url = form.getAttribute('data-wa-numero') + '?text=' + encodeURIComponent(componer(true));
+      var ventana = window.open(url, '_blank');
+      if (ventana) ventana.opener = null; else window.location.href = url;
+    }
+
+    function abrirCorreo() {
+      window.location.href = 'mailto:' + form.getAttribute('data-correo') +
+        '?subject=' + encodeURIComponent('Presupuesto: ' + form.getAttribute('data-wa-asunto')) +
+        '&body=' + encodeURIComponent(componer(false).replace(/\n/g, '\r\n'));
+    }
+
+    // Si el navegador no deja copiar, se enseña el mensaje seleccionado para copiarlo a mano
+    function copiar(boton) {
+      function aMano() {
+        var caja = estado.querySelector('textarea');
+        if (!caja) {
+          caja = document.createElement('textarea');
+          caja.readOnly = true;
+          caja.className = 'field mt-4 h-40';
+          caja.setAttribute('aria-label', 'Tu mensaje, para copiar');
+          estado.appendChild(caja);
+        }
+        caja.value = componer(false);
+        caja.focus();
+        caja.select();
+      }
+      if (!navigator.clipboard) { aMano(); return; }
+      navigator.clipboard.writeText(componer(false)).then(function () { boton.textContent = 'Mensaje copiado'; }, aMano);
+    }
+
+    // Las salidas son botones y no enlaces: Analytics registra la dirección de los enlaces
+    // externos que se pulsan, y esta lleva dentro el nombre y el mensaje del cliente.
+    function mostrarEstado(canal) {
+      estado.className = 'rounded-lg border border-line bg-sky p-5 text-base text-body';
+      estado.setAttribute('role', 'status');
+      estado.innerHTML =
+        '<p><strong class="text-ink">Falta un paso: pulsa «Enviar» en ' + (canal === 'correo' ? 'tu correo' : 'WhatsApp') + '.</strong> ' +
+        'Hasta entonces no nos llega nada.</p>' +
+        '<p class="mt-3">¿No se ha abierto? Tu mensaje sigue aquí:</p>' +
+        '<div class="mt-3 grid gap-3">' +
+          '<button type="button" class="btn-secondary" data-salida="whatsapp">Abrir WhatsApp</button>' +
+          '<button type="button" class="btn-secondary" data-salida="correo">Enviar por correo</button>' +
+          '<button type="button" class="btn-secondary" data-salida="copiar">Copiar el mensaje</button>' +
+        '</div>' +
+        '<p class="mt-4">Nuestro correo: <span class="block break-words font-semibold text-ink">' + form.getAttribute('data-correo') + '</span></p>' +
+        '<p class="mt-2">O llámanos al <a class="link-text whitespace-nowrap" href="tel:+34622115760">622 115 760</a>.</p>';
+      estado.focus();
+    }
+
+    estado.addEventListener('click', function (e) {
+      var boton = e.target.closest('[data-salida]');
+      if (!boton) return;
+      var salida = boton.getAttribute('data-salida');
+      if (salida === 'whatsapp') abrirWhatsApp();
+      else if (salida === 'correo') abrirCorreo();
+      else copiar(boton);
+    });
+
+    function enviar(canal) {
       var primero = null;
       campos.forEach(function (campo) {
         if (!marcar(campo) && !primero) primero = campo;
       });
       if (primero) { primero.focus(); return; }
 
-      var nombre = form.querySelector('[name="name"]');
-      var detalles = form.querySelector('[name="message"]');
-      var motivo = filtrar(nombre.value.trim(), detalles.value.trim());
-      if (motivo === 'robot') {
-        // A un robot no se le dice que ha sido detectado
-        mostrarEstado(true, '<strong>Gracias.</strong> Hemos recibido tu solicitud.');
-        return;
-      }
-      if (motivo === 'nombre') { marcar(nombre, 'Escribe tu nombre.'); nombre.focus(); return; }
-      if (motivo === 'corto') { marcar(detalles, 'Cuéntanos un poco más: qué hay que mover y desde dónde.'); detalles.focus(); return; }
-      if (motivo === 'contenido') { marcar(detalles, 'El mensaje no puede llevar enlaces ni direcciones web.'); detalles.focus(); return; }
-      if (motivo === 'limite') {
-        mostrarEstado(false, 'Ya has enviado varias solicitudes. Si necesitas algo más, llámanos al <a class="underline" href="tel:+34622115760">622 115 760</a>.');
-        return;
-      }
+      mostrarEstado(canal);
+      if (window.dataLayer) window.dataLayer.push({ event: 'generate_lead', formulario: form.getAttribute('data-wa-asunto'), canal: canal });
+      if (canal === 'correo') abrirCorreo(); else abrirWhatsApp();
+    }
 
-      var url = form.getAttribute('data-wa-numero') + '?text=' + encodeURIComponent(componer());
-      var ventana = window.open(url, '_blank');
-      if (ventana) ventana.opener = null; else window.location.href = url;
-      mostrarEstado(true, '<strong>Hemos abierto WhatsApp con tu mensaje.</strong> Pulsa «Enviar» en WhatsApp para que nos llegue. ' +
-        'Si no se ha abierto, <a class="font-semibold underline" href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">pulsa aquí</a> o llámanos al <a class="underline" href="tel:+34622115760">622 115 760</a>.');
-      if (window.dataLayer) window.dataLayer.push({ event: 'generate_lead', formulario: form.getAttribute('data-wa-asunto'), canal: 'whatsapp' });
-    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); enviar('whatsapp'); });
+    if (botonCorreo) {
+      botonCorreo.classList.remove('hidden');
+      botonCorreo.addEventListener('click', function () { enviar('correo'); });
+    }
   });
 })();

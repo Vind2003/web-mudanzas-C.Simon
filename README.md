@@ -115,9 +115,10 @@ contacto:
 ```
 
 El formulario no envía nada a ningún servidor: compone el mensaje con los campos que tengan
-`data-wa` y abre WhatsApp para que el cliente lo envíe desde su cuenta. Antes pasa un filtro
-antispam en `js/site.js`: campo trampa oculto, tiempo mínimo de 4 s, nada de enlaces, HTML ni
-palabras típicas de spam, y como mucho 3 envíos cada 10 minutos por navegador.
+`data-wa` y abre WhatsApp (o el programa de correo) para que el cliente lo envíe desde su cuenta.
+Después ofrece volver a abrirlo o copiar el mensaje. No lleva filtro antispam: un robot no puede
+hacernos llegar nada, y el que había descartaba solicitudes reales. El aviso final no debe decir
+nunca que la solicitud se ha recibido, porque la web no puede saberlo.
 
 **Añadir fotos:** copia la original en `fotos/originales/`, ejecuta `npm run build:img` (crea las
 versiones de 640, 960 y 1200 px y actualiza `fotos.json`), añade su descripción en

@@ -1,9 +1,9 @@
 {#- Bloque de contacto común. Cada página lo configura con su variable "contacto" (ver README). #}
 {%- from "macros.njk" import foto, flecha, icono with context -%}
-{%- macro campo(id, nombre, etiqueta, tipo="text", obligatorio=false, placeholder="", autocomplete="", maxlength=120, extra="") -%}
+{%- macro campo(id, nombre, etiqueta, tipo="text", obligatorio=false, placeholder="", autocomplete="", maxlength=120, error="") -%}
 <div>
   <label for="{{ id }}" class="field-label">{{ etiqueta }}{% if obligatorio %} <span class="text-accent-text" aria-hidden="true">*</span>{% endif %}</label>
-  <input id="{{ id }}" name="{{ nombre }}" type="{{ tipo }}" class="field" data-wa="{{ etiqueta }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %} maxlength="{{ maxlength }}"{% if obligatorio %} required{% endif %} {{ extra | safe }}>
+  <input id="{{ id }}" name="{{ nombre }}" type="{{ tipo }}" class="field" data-wa="{{ etiqueta }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %} maxlength="{{ maxlength }}"{% if obligatorio %} required{% endif %}{% if error %} data-error="{{ error }}"{% endif %}>
   <p id="{{ id }}-error" class="field-error hidden"></p>
 </div>
 {%- endmacro %}
@@ -18,17 +18,12 @@
       {%- endfor %}
 
       {#- El formulario no envía nada a ningún servidor: compone el mensaje y abre WhatsApp
-          para que el cliente lo envíe desde su cuenta. Antes pasa un filtro antispam (js/site.js). #}
-      <form action="{{ site.whatsapp }}" method="GET" target="_blank" data-form data-wa-numero="{{ site.whatsapp }}" data-wa-asunto="{{ contacto.asunto }}" class="mt-10 space-y-6 rounded-2xl border border-line bg-white p-6 text-body shadow-[0_24px_60px_-36px_rgb(15_27_45/0.45)] md:p-9">
-        {#- Campo trampa: las personas no lo ven; si un robot lo rellena, el envío se descarta #}
-        <div class="hidden" aria-hidden="true">
-          <label for="f-web">No rellenes este campo</label>
-          <input id="f-web" type="text" name="web" tabindex="-1" autocomplete="off" data-trampa>
-        </div>
-
+          (o el correo) para que el cliente lo envíe desde su cuenta (js/site.js). El campo de
+          detalles se llama "text" para que, sin JavaScript, WhatsApp se abra con ese texto. #}
+      <form action="{{ site.whatsapp }}" method="GET" target="_blank" data-form data-wa-numero="{{ site.whatsapp }}" data-wa-asunto="{{ contacto.asunto }}" data-correo="{{ site.email }}" class="mt-10 space-y-6 rounded-2xl border border-line bg-white p-6 text-body shadow-[0_24px_60px_-36px_rgb(15_27_45/0.45)] md:p-9">
         <p class="text-base text-muted">Los campos con <span class="text-accent-text" aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
 
-        {{ campo("f-nombre", "name", "Nombre", obligatorio=true, placeholder="Tu nombre", autocomplete="name", maxlength=80) }}
+        {{ campo("f-nombre", "name", "Nombre", obligatorio=true, placeholder="Tu nombre", autocomplete="name", maxlength=80, error="Dinos tu nombre para saber con quién hablamos.") }}
 
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
           {%- if contacto.vivienda %}
@@ -54,7 +49,7 @@
 
         <div>
           <label for="f-detalles" class="field-label">{{ contacto.mensaje.etiqueta }} <span class="text-accent-text" aria-hidden="true">*</span></label>
-          <textarea id="f-detalles" name="message" class="field h-32 resize-none" data-wa="{{ contacto.mensaje.etiqueta }}" placeholder="{{ contacto.mensaje.placeholder }}" maxlength="2000" required></textarea>
+          <textarea id="f-detalles" name="text" class="field h-32 resize-none" data-wa="{{ contacto.mensaje.etiqueta }}" placeholder="{{ contacto.mensaje.placeholder }}" maxlength="2000" data-error="Cuéntanos qué necesitas, aunque sea por encima." required></textarea>
           <p id="f-detalles-error" class="field-error hidden"></p>
         </div>
 
@@ -71,6 +66,7 @@
         <div>
           <button type="submit" class="btn-cta w-full text-lg">Enviar por WhatsApp {{ flecha() }}</button>
           <p class="mt-3 text-center text-base text-muted">Se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar.</p>
+          <button type="button" class="btn-secondary mt-4 hidden w-full" data-form-correo>Enviar por correo</button>
         </div>
 
         <div data-form-estado class="hidden rounded-lg p-4 text-sm" tabindex="-1"></div>
