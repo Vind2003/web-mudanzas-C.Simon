@@ -147,7 +147,7 @@ Una sola familia: **Hanken Grotesk**, variable (100–900), alojada en la propia
 
 ## 6. Componentes
 
-- **Cabecera**: blanca, fija (`sticky`), borde inferior `line`. Logo + nombre + «Estepona · Costa del Sol». Escritorio: menú, teléfono en azul y `btn-cta` «Pedir presupuesto». Móvil: botón de llamada (fondo `sky`) y botón de menú de 48 px.
+- **Cabecera**: blanca, fija (`sticky`), borde inferior `line`. Logo + nombre + «Estepona · Costa del Sol». Escritorio: menú, teléfono en azul y `btn-cta` «Pedir presupuesto». Por debajo de 1200 px (`menu:`), donde el menú no cabe en una línea: botón de llamada (fondo `sky`) y botón de menú de 48 px.
 - **`ground-photo` (primer bloque)**: foto real del trabajo a sangre con velo marino. Escritorio: degradado horizontal 90° (0.92 → 0.78 al 42 % → 0.25), texto a la izquierda. **Móvil (<768 px): degradado vertical que deja ver la parte de arriba de la foto** (0.15 arriba → 0.6 al 32 % → 0.9 al 58 %), texto abajo, foto encuadrada al 72 %. Contenido: ruta de navegación (solo en servicios), h1 blanco, una `lead`, `btn-cta` + `btn-light` con el teléfono.
 - **Franja de confianza**: blanca bajo el primer bloque, cuatro datos reales (5,0 en Google con enlace a las reseñas, visita gratis, local-nacional-internacional, español e inglés). Escritorio: 4 columnas con `icono`. **Móvil (<640 px): rejilla 2×2 sin iconos** (`icono hidden sm:flex`).
 - **Botones**: `btn-cta` (presupuesto), `btn-primary`, `btn-secondary` (contorno azul sobre blanco), `btn-light` (contorno blanco sobre foto u oscuro). Suben 1 px al pasar el ratón; la flecha (`flecha()`) avanza 3 px.

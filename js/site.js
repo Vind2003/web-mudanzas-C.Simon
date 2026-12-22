@@ -34,8 +34,13 @@
 
   var banner = null;
 
+  // Alto del aviso, para que la burbuja de WhatsApp se coloque por encima (src/styles.css)
+  function medirBanner() {
+    document.documentElement.style.setProperty('--alto-aviso', (banner ? banner.offsetHeight : 0) + 'px');
+  }
+
   function cerrarBanner() {
-    if (banner) { banner.remove(); banner = null; }
+    if (banner) { banner.remove(); banner = null; medirBanner(); }
   }
 
   function decidir(valor) {
@@ -54,23 +59,25 @@
     banner = document.createElement('div');
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Aviso de cookies');
-    banner.className = 'fixed inset-x-0 bottom-0 z-[1000] p-4';
+    banner.className = 'fixed inset-x-0 bottom-0 z-[1000] md:p-4';
     banner.innerHTML =
-      '<div class="mx-auto max-w-3xl rounded-xl border border-line bg-white p-5 text-body shadow-lg md:flex md:items-center md:gap-6">' +
-        '<p class="text-sm leading-relaxed">Usamos cookies de análisis de Google Analytics para saber cuántas personas visitan la web y mejorarla. ' +
-        'Solo se activan si las aceptas. <a href="/politica-cookies/" class="link-text">Más información sobre las cookies</a></p>' +
-        '<div class="mt-4 md:mt-0 flex gap-3 shrink-0">' +
-          '<button type="button" data-consent="rechazadas" class="btn-secondary flex-1 md:flex-none">Rechazar</button>' +
-          '<button type="button" data-consent="aceptadas" class="btn-primary flex-1 md:flex-none">Aceptar</button>' +
+      '<div class="mx-auto max-w-3xl border-t border-line bg-white p-3 text-body shadow-lg md:flex md:items-center md:gap-6 md:rounded-xl md:border md:p-5">' +
+        '<p class="text-sm leading-snug">Si las aceptas, usamos cookies de Google Analytics para contar las visitas. ' +
+        '<a href="/politica-cookies/" class="link-text">Más información<span class="sr-only"> sobre las cookies</span></a></p>' +
+        '<div class="mt-2.5 flex shrink-0 gap-3 md:mt-0">' +
+          '<button type="button" data-consent="rechazadas" class="btn-secondary min-h-11 flex-1 md:flex-none">Rechazar</button>' +
+          '<button type="button" data-consent="aceptadas" class="btn-primary min-h-11 flex-1 md:flex-none">Aceptar</button>' +
         '</div>' +
       '</div>';
     banner.querySelectorAll('[data-consent]').forEach(function (btn) {
       btn.addEventListener('click', function () { decidir(btn.getAttribute('data-consent')); });
     });
     document.body.appendChild(banner);
+    medirBanner();
   }
 
   if (!leerDecision()) mostrarBanner();
+  window.addEventListener('resize', medirBanner);
 
   // "Configurar cookies" en el pie: vuelve a mostrar el aviso
   document.querySelectorAll('[data-cookie-settings]').forEach(function (btn) {

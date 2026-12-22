@@ -59,18 +59,18 @@
     {#- Primer bloque: foto real a sangre con degradado; el texto entra una sola vez al cargar #}
     <section class="ground-photo">
       <div class="fondo" data-enter-foto>{{ foto(hero.foto, "100vw", true) }}</div>
-      <div class="wrap flex flex-col justify-end pb-14 pt-28 md:min-h-0 md:justify-center md:pb-24 md:pt-24 {% if esquema and esquema.tipo == 'inicio' %}min-h-[34rem] lg:min-h-[min(calc(100svh-5.5rem-6.5rem),44rem)]{% else %}min-h-[28rem] lg:min-h-[30rem]{% endif %}">
+      <div class="wrap flex flex-col justify-end pb-14 pt-28 bajo:min-h-0 bajo:pt-3 md:min-h-0 md:justify-center md:pb-24 md:pt-24 {% if esquema and esquema.tipo == 'inicio' %}min-h-[34rem] lg:min-h-[min(calc(100svh-5.5rem-6.5rem),44rem)]{% else %}min-h-[28rem] lg:min-h-[30rem]{% endif %}">
         <div class="max-w-[40rem]" data-enter>
           {%- if esquema and esquema.tipo != "inicio" %}
-          <nav aria-label="Ruta de navegación" class="mb-4 text-base text-white/85">
+          <nav aria-label="Ruta de navegación" class="mb-4 text-base text-white/85 bajo:mb-0">
             <a href="/" class="inline-flex min-h-11 items-center"><span class="link">Inicio</span></a>
             <span aria-hidden="true" class="mx-2">/</span>
             <span aria-current="page">{{ esquema.miga or esquema.nombre }}</span>
           </nav>
           {%- endif %}
           <h1>{{ hero.titulo }}</h1>
-          <p class="lead mt-5">{{ hero.texto }}</p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <p class="lead mt-5 bajo:mt-3">{{ hero.texto }}</p>
+          <div class="mt-8 flex flex-col gap-3 bajo:mt-5 sm:flex-row">
             <a href="#contacto" class="btn-cta">Pedir presupuesto gratis {{ flecha() }}</a>
             <a href="tel:{{ site.telefono }}" class="btn-light">{{ icono("telefono", "h-5 w-5") }} Llamar al {{ site.telefonoTexto }}</a>
           </div>

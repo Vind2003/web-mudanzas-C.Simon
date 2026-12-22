@@ -5,6 +5,11 @@ module.exports = {
   content: ['./src/**/*.njk', './js/**/*.js'],
   theme: {
     extend: {
+      screens: {
+        menu: '1200px',        // desde aquí el menú completo cabe en una línea de la cabecera
+        // móviles de poca altura: el primer bloque se compacta para que se vean los botones
+        bajo: { raw: '(max-width: 767px) and (max-height: 740px)' },
+      },
       colors: {
         // Paleta del rediseño (azul y naranja del logo)
         ink: '#0F1B2D',          // títulos y fondos oscuros
