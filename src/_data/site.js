@@ -24,6 +24,7 @@ module.exports = {
     { clave: 'hogar', texto: 'Mudanzas', url: '/hogar-oficina/' },
     { clave: 'embalaje', texto: 'Embalaje', url: '/embalaje-premium/' },
     { clave: 'punto', texto: 'Punto limpio', url: '/punto-limpio/' },
+    { clave: 'transporte', texto: 'Transporte urgente', url: '/#transporte' },
     { clave: 'zonas', texto: 'Zonas', url: '/#zonas' },
   ],
 

@@ -63,11 +63,25 @@ contacto:
           </div>
           <a href="#contacto" class="btn-secondary shrink-0">Pedir presupuesto</a>
         </div>
-        <div class="mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
-          <div>
-            <p><strong class="text-ink">¿Tienes que llevar mercancía con prisa?</strong> Con nuestra otra marca, {{ site.transportes.nombre }}, hacemos viajes urgentes y directos a toda España.</p>
-          </div>
-          <a href="{{ site.transportes.url }}" target="_blank" rel="noopener" class="btn-secondary shrink-0">Ver transporte urgente<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </section>
+
+    {#- La otra marca de la empresa: lleva a su web #}
+    <section class="section ground-dark" id="transporte">
+      <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
+        <div class="lg:col-span-6 lg:pr-12">
+          <h2>¿Solo necesitas un transporte urgente?</h2>
+          <p class="lead mt-4 !text-slate-200">Para eso tenemos otra web: {{ site.transportes.nombre }}. El mismo camión, con viajes directos a toda España para empresas y particulares.</p>
+          <ul class="mt-8 space-y-4 text-white">
+            {%- for t in ["Palés, muebles, electrodomésticos y material de obra", "Salidas desde Málaga, Granada y Almería", "Presupuesto por WhatsApp en menos de 1 hora"] %}
+            <li class="flex items-start gap-3">{{ icono("check", "mt-1 h-5 w-5 shrink-0 text-accent") }}{{ t }}</li>
+            {%- endfor %}
+          </ul>
+          <p class="mt-8">Es solo el transporte: la carga y la descarga van por tu cuenta. Si quieres que lo hagamos todo, <a href="#contacto" class="font-semibold text-white underline underline-offset-4 hover:no-underline">pide tu mudanza aquí</a>.</p>
+          <a href="{{ site.transportes.url }}" target="_blank" rel="noopener" class="btn mt-8 w-full bg-white text-primary hover:bg-sky sm:w-auto">Ir a la web de transportes<span class="sr-only"> (se abre en una pestaña nueva)</span> {{ flecha() }}</a>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="frame aspect-[4/3]">{{ foto("puntolimpio-pales", "(min-width: 1024px) 45vw, 100vw", false, "Palés sujetos con cinchas dentro del camión") }}</div>
         </div>
       </div>
     </section>

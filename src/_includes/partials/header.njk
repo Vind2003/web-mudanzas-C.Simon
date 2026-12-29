@@ -21,7 +21,7 @@
     </div>
 
     <nav id="menu-principal" aria-label="Principal" class="hidden max-h-[calc(100dvh-4.75rem)] w-full overflow-y-auto overscroll-contain sm:max-h-[calc(100dvh-5.5rem)] menu:block menu:max-h-none menu:w-auto menu:overflow-visible">
-      <ul class="flex flex-col border-t border-line py-3 text-lg font-semibold text-ink menu:flex-row menu:items-center menu:gap-7 menu:border-0 menu:py-0 menu:text-base">
+      <ul class="flex flex-col border-t border-line py-3 text-lg font-semibold text-ink menu:flex-row menu:items-center menu:gap-5 xl:gap-7 menu:border-0 menu:py-0 menu:text-base">
         {%- for item in site.nav %}
         <li>
           <a href="{{ item.url }}" class="flex min-h-14 items-center menu:min-h-0"{% if nav == item.clave %} aria-current="page"{% endif %}><span class="link{% if nav == item.clave %} text-primary{% endif %}">{{ item.texto }}</span></a>
