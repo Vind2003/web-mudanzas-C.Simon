@@ -25,7 +25,6 @@ module.exports = {
     '/',
     '/hogar-oficina/',
     '/embalaje-premium/',
-    '/guardamuebles/',
     '/punto-limpio/',
     '/mudanzas-marbella/',
     '/mudanzas-malaga/',

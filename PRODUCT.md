@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- **Particulares de la zona:** familias y vecinos de Estepona y la Costa del Sol que cambian de casa, guardan muebles durante una reforma o vacían un piso.
+- **Particulares de la zona:** familias y vecinos de Estepona y la Costa del Sol que cambian de casa o vacían un piso.
 - **Residentes extranjeros:** británicos, nórdicos y otros extranjeros que viven en la costa o llegan o se van de España; necesitan atención en inglés y, a menudo, mudanza internacional.
 - **Inmobiliarias y administradores:** encargan vaciados y mudanzas por herencias, ventas o cambios de inquilino.
 
@@ -20,7 +20,7 @@ Web comercial de Mudanzas C.Simon, empresa de mudanzas con base en Estepona (Má
 
 ## Positioning
 
-Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje, guardamuebles, punto limpio y portes, de Estepona a toda España y al extranjero. Se habla directamente con quien hace el trabajo, y el embalaje se hace pieza a pieza para que nada llegue roto.
+Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje, punto limpio y portes, de Estepona a toda España y al extranjero. Se habla directamente con quien hace el trabajo, y el embalaje se hace pieza a pieza para que nada llegue roto.
 
 ## Operating Context
 
@@ -30,7 +30,9 @@ Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje
 
 ## Capabilities and Constraints
 
-- Servicios confirmados: mudanzas de hogar y oficina (locales, nacionales e internacionales), embalaje, guardamuebles vigilado 24 h con inventario, retirada de muebles y vaciados con traslado a punto limpio, portes (transportes pequeños).
+- Servicios confirmados: mudanzas de hogar y oficina (locales, nacionales e internacionales), embalaje, carga y descarga, montaje, retirada de muebles y vaciados con traslado a punto limpio, portes (transportes pequeños).
+- El guardamuebles ya no se ofrece (diciembre de 2026): no volver a publicarlo.
+- La otra marca de la empresa, C. Simón Transportes (https://csimontransporte.com), lleva el transporte urgente de mercancía. Las dos webs se enlazan.
 - Atención en español e inglés. La web está solo en español; una versión en inglés es una decisión abierta.
 - Sitio estático Eleventy + Tailwind en Vercel; Google Analytics solo tras consentimiento; cabeceras CSP estrictas (todo recurso externo nuevo debe autorizarse).
 - Sin horario publicado. Sin precios publicados.
@@ -43,7 +45,7 @@ Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje
 
 ## Evidence on Hand
 
-- 27 fotos reales del trabajo (`fotos/originales/`): camiones de la empresa, operarios con la camiseta, embalajes, guardamuebles, punto limpio.
+- 27 fotos reales del trabajo (`fotos/originales/`): camiones de la empresa, operarios con la camiseta, embalajes, punto limpio.
 - **Opiniones reales en Google:** ficha de Google Maps con nota 5,0 sobre 5 y 24 opiniones (consultado el 20/11/2026). Place ID `ChIJ1fE9i4L1nWIRuOe4CMVSFXw`. La web muestra la nota, el recuento y un enlace a las reseñas; los textos de reseñas solo se publican si el negocio los aporta o aprueba.
 - Las cinco opiniones que había en la web no son reales y no deben volver a publicarse. No inventar reseñas, valoraciones, cifras de clientes, años de experiencia ni premios. No marcar la nota de Google como `aggregateRating` en el Schema (Google no admite reseñas propias de la empresa en los datos estructurados).
 - Existe una segunda ficha duplicada en Google Maps ("Mudanzas c simon", sin reseñas, "abierto 24 horas") que conviene eliminar o fusionar.

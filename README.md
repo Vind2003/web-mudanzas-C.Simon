@@ -36,7 +36,7 @@ src/                       Páginas y plantillas (aquí se edita el contenido)
 │   ├── macros.njk           Piezas reutilizables: foto, flecha, galería, filas
 │   └── partials/            Cabecera, pie, formulario, tarjetas de servicios, pasos…
 ├── index.njk              Portada
-├── hogar-oficina.njk, embalaje-premium.njk, guardamuebles.njk, punto-limpio.njk
+├── hogar-oficina.njk, embalaje-premium.njk, punto-limpio.njk
 ├── mudanzas-marbella.njk, mudanzas-malaga.njk    Páginas de zona
 ├── aviso-legal.njk, politica-privacidad.njk, politica-cookies.njk, 404.njk
 ├── sitemap.njk            Genera sitemap.xml automáticamente
@@ -59,23 +59,23 @@ Las páginas de servicio y de zona solo contienen datos, en la cabecera entre `-
 
 ```yaml
 layout: "layouts/servicio.njk"
-permalink: "/guardamuebles/"
-title: "Guardamuebles en Estepona y Costa del Sol | C.Simon"   # título para Google
+permalink: "/embalaje-premium/"
+title: "Embalaje para mudanzas en Estepona y Marbella | C.Simon" # título para Google
 description: "…"                                               # descripción para Google
-nav: "guardamuebles"            # marca la página actual en el menú
-esquema: { tipo: "servicio", nombre: "Guardamuebles", miga: "Guardamuebles" }
+nav: "embalaje"                 # marca la página actual en el menú
+esquema: { tipo: "servicio", nombre: "Embalaje", miga: "Embalaje" }
 hero:                           # primer bloque: titular, texto y foto
-  titulo: "Guardamuebles en la Costa del Sol"
+  titulo: "Embalaje profesional para mudanzas"
   texto: "…"
-  foto: "colchon-guardamueble"
-  nota: "Pagas solo por el tiempo que lo necesites."
+  foto: "embalaje-mueblesgrandes"
+  nota: "Visita y presupuesto sin compromiso."
 incluye:                        # bloque con lista (filas) o con grupos (listas) y foto
-  titulo: "Instalaciones del guardamuebles"
-  foto: "baules-guardamuebles"
-  filas: [{ t: "Seguridad 24 h", d: "Alarma y videovigilancia." }]
+  titulo: "Materiales y técnicas de embalaje"
+  foto: "embalaje-cama"
+  filas: [{ t: "Todo etiquetado", d: "Cada caja lleva su habitación." }]
 proceso:                        # pasos + tira de 4 fotos
-  titulo: "Cómo funciona el guardamuebles"
-  fotos: ["cajas-guardamueble", "cabecero-guardamuebles", "fragil-guardamuebles", "camion-ordenado"]
+  titulo: "Cómo embalamos tu mudanza"
+  fotos: ["embalaje", "camion-ordenado", "embalaje-mueble-1", "fragil-guardamuebles"]
 pasos: [{ t: "…", d: "…" }]     # opcional; si falta se usan los tres pasos generales
 faq: [{ p: "¿Pregunta?", r: "Respuesta." }]   # se muestran en la página y se envían a Google
 contacto: { … }                 # formulario (ver abajo)
@@ -99,9 +99,9 @@ ciudad que son copias unas de otras.
 
 ```yaml
 contacto:
-  titulo: "Pide presupuesto de guardamuebles"
-  textos: ["Cuéntanos qué necesitas guardar."]
-  asunto: "Guardamuebles"          # aparece en el asunto del correo recibido
+  titulo: "Pide tu presupuesto de embalaje"
+  textos: ["Cuéntanos qué hay que embalar."]
+  asunto: "Embalaje"               # aparece en el asunto del correo recibido
   vivienda: false                  # true muestra el desplegable "Tipo de inmueble"
   foto: "embalaje-mueble-1"        # foto junto a los datos de contacto
   extra:                           # campo opcional propio de la página
@@ -140,7 +140,7 @@ versiones de 640, 960 y 1200 px y actualiza `fotos.json`), añade su descripció
 
 Vercel ejecuta `npm run build` y publica la carpeta `_site/`. Además, `vercel.json`:
 
-- Redirige las direcciones antiguas (`/Guardamuebles.html`…) a las nuevas (`/guardamuebles/`).
+- Redirige las direcciones antiguas (`/Punto-Limpio.html`…) a las nuevas (`/punto-limpio/`), y la del guardamuebles, que ya no se ofrece, a la de mudanzas.
 - Envía cabeceras de seguridad (Content-Security-Policy, nosniff, Referrer-Policy…).
   Si se añade un servicio externo nuevo (un chat, otro mapa…), hay que permitir su dominio en
   la `Content-Security-Policy`, o el navegador lo bloqueará.

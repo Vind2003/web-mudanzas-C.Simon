@@ -2,7 +2,7 @@
 layout: "layouts/base.njk"
 permalink: "/"
 title: "Empresa de mudanzas en Estepona y Costa del Sol | C.Simon"
-description: "Mudanzas locales y nacionales desde Estepona: Marbella, Manilva, Casares y toda la Costa del Sol. Embalaje, guardamuebles y presupuesto cerrado."
+description: "Mudanzas locales y nacionales desde Estepona: Marbella, Manilva, Casares y toda la Costa del Sol. Embalaje, carga, montaje y presupuesto cerrado."
 ogImagen: "og-inicio.jpg"
 ogAlt: "Camión de mudanzas de Mudanzas C.Simon"
 nav: "inicio"
@@ -22,8 +22,8 @@ faq:
     r: "En Estepona, Manilva, Casares, Benahavís, Marbella, San Pedro Alcántara y el resto de la Costa del Sol hasta Málaga. También hacemos mudanzas nacionales a cualquier provincia de España."
   - p: "¿Os encargáis del embalaje y del montaje de los muebles?"
     r: "Sí. Desmontamos los muebles en origen, los protegemos con mantas acolchadas, plástico de burbuja y cajas reforzadas, y los montamos en tu nueva casa."
-  - p: "¿Tenéis guardamuebles?"
-    r: "Sí. Puedes guardar tus muebles por días, meses o años en instalaciones vigiladas las 24 horas, con un inventario de todo lo que entra."
+  - p: "¿Cargáis y descargáis vosotros?"
+    r: "Sí. Cargamos en tu casa, descargamos en la nueva y dejamos los muebles montados."
   - p: "¿Hacéis mudanzas internacionales y portes?"
     r: "Sí. Hacemos mudanzas a otros países y también portes, es decir, transportes pequeños: un mueble, unas cajas o una moto."
   - p: "Do you speak English?"
@@ -54,7 +54,7 @@ contacto:
       <div class="wrap">
         <div class="section-head">
           <h2>Servicios de mudanza en la Costa del Sol</h2>
-          <p class="lead mt-4">La mudanza entera o solo una parte: el embalaje, el guardamuebles o llevarnos lo que ya no quieres.</p>
+          <p class="lead mt-4">La mudanza entera o solo una parte: el embalaje, el montaje o llevarnos lo que ya no quieres.</p>
         </div>
         {% include "partials/servicios.njk" %}
         <div class="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
@@ -62,6 +62,12 @@ contacto:
             <p><strong class="text-ink">También hacemos portes y mudanzas internacionales.</strong> Un mueble, unas cajas o una casa entera a otro país.</p>
           </div>
           <a href="#contacto" class="btn-secondary shrink-0">Pedir presupuesto</a>
+        </div>
+        <div class="mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
+          <div>
+            <p><strong class="text-ink">¿Tienes que llevar mercancía con prisa?</strong> Con nuestra otra marca, {{ site.transportes.nombre }}, hacemos viajes urgentes y directos a toda España.</p>
+          </div>
+          <a href="{{ site.transportes.url }}" target="_blank" rel="noopener" class="btn-secondary shrink-0">Ver transporte urgente<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
         </div>
       </div>
     </section>
@@ -78,7 +84,7 @@ contacto:
             </li>
             <li>
               <h3>Todo con la misma empresa</h3>
-              <p class="mt-1.5">Mudanza, embalaje, guardamuebles, portes y retirada de muebles viejos, sin tener que coordinar a nadie más.</p>
+              <p class="mt-1.5">Mudanza, embalaje, montaje, portes y retirada de muebles viejos, sin tener que coordinar a nadie más.</p>
             </li>
             <li>
               <h3>Cuidado con lo frágil</h3>
