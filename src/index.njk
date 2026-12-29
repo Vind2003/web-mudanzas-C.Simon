@@ -11,7 +11,7 @@ esquema:
   tipo: "inicio"
 hero:
   titulo: "Mudanzas en Estepona y la Costa del Sol"
-  texto: "Pisos, casas y oficinas: dentro de la costa, al resto de España o a otro país. Vamos a ver lo que hay que mover y te damos presupuesto sin compromiso."
+  texto: "Pisos, casas y oficinas: dentro de la costa o a cualquier provincia de España. Vamos a ver lo que hay que mover y te damos presupuesto sin compromiso."
   foto: "camion-lateral"
   nota: "Respondemos en menos de 24 horas."
 faqTitulo: "Preguntas frecuentes sobre mudanzas en Estepona"
@@ -24,8 +24,8 @@ faq:
     r: "Sí. Desmontamos los muebles en origen, los protegemos con mantas acolchadas, plástico de burbuja y cajas reforzadas, y los montamos en tu nueva casa."
   - p: "¿Cargáis y descargáis vosotros?"
     r: "Sí. Cargamos en tu casa, descargamos en la nueva y dejamos los muebles montados."
-  - p: "¿Hacéis mudanzas internacionales y portes?"
-    r: "Sí. Hacemos mudanzas a otros países y también portes, es decir, transportes pequeños: un mueble, unas cajas o una moto."
+  - p: "¿Hacéis portes y mudanzas a otros países?"
+    r: "Portes sí: transportes pequeños, como un mueble, unas cajas o una moto. A otros países no vamos; trabajamos en toda España."
   - p: "Do you speak English?"
     r: "Yes. We can help you in English by phone, WhatsApp or email."
   - p: "¿Os lleváis los muebles que ya no quiero?"
@@ -59,7 +59,7 @@ contacto:
         {% include "partials/servicios.njk" %}
         <div class="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
           <div>
-            <p><strong class="text-ink">También hacemos portes y mudanzas internacionales.</strong> Un mueble, unas cajas o una casa entera a otro país.</p>
+            <p><strong class="text-ink">También hacemos portes.</strong> Un mueble, unas cajas o una moto, aunque no te mudes de casa.</p>
           </div>
           <a href="#contacto" class="btn-secondary shrink-0">Pedir presupuesto</a>
         </div>
@@ -145,7 +145,7 @@ contacto:
       <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-6">
         <div class="lg:col-span-5 lg:pr-10">
           <h2>Mudanzas en Estepona, Marbella y toda la Costa del Sol</h2>
-          <p class="lead mt-5">Somos una empresa de mudanzas con base en Estepona. Desde aquí hacemos mudanzas locales por toda la costa y mudanzas nacionales e internacionales.</p>
+          <p class="lead mt-5">Somos una empresa de mudanzas con base en Estepona. Desde aquí hacemos mudanzas locales por toda la costa y mudanzas al resto de España.</p>
           <ul class="mt-8 space-y-1">
             {%- for z in site.zonas %}
             <li><a href="{{ z.url }}" class="inline-flex min-h-12 items-center gap-2 text-lg font-semibold text-primary"><span class="link">Mudanzas en {{ z.corto }}</span> {{ flecha() }}</a></li>
@@ -169,7 +169,7 @@ contacto:
               {%- endfor %}
             </ul>
           </div>
-          <p>¿Te mudas a otra provincia o a otro país? También lo hacemos: <a href="#contacto" class="link-text">pide presupuesto</a>.</p>
+          <p>¿Te mudas a otra provincia? También lo hacemos: <a href="#contacto" class="link-text">pide presupuesto</a>.</p>
         </div>
       </div>
     </section>

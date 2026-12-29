@@ -9,7 +9,7 @@ web
 ## Users
 
 - **Particulares de la zona:** familias y vecinos de Estepona y la Costa del Sol que cambian de casa o vacían un piso.
-- **Residentes extranjeros:** británicos, nórdicos y otros extranjeros que viven en la costa o llegan o se van de España; necesitan atención en inglés y, a menudo, mudanza internacional.
+- **Residentes extranjeros:** británicos, nórdicos y otros extranjeros que viven en la costa o llegan o se van de España; necesitan atención en inglés.
 - **Inmobiliarias y administradores:** encargan vaciados y mudanzas por herencias, ventas o cambios de inquilino.
 
 El visitante llega desde el móvil buscando "mudanzas en Estepona/Marbella", compara dos o tres empresas y decide a quién pedir presupuesto.
@@ -20,7 +20,7 @@ Web comercial de Mudanzas C.Simon, empresa de mudanzas con base en Estepona (Má
 
 ## Positioning
 
-Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje, punto limpio y portes, de Estepona a toda España y al extranjero. Se habla directamente con quien hace el trabajo, y el embalaje se hace pieza a pieza para que nada llegue roto.
+Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje, punto limpio y portes, de Estepona a toda España. Se habla directamente con quien hace el trabajo, y el embalaje se hace pieza a pieza para que nada llegue roto.
 
 ## Operating Context
 
@@ -30,7 +30,8 @@ Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje
 
 ## Capabilities and Constraints
 
-- Servicios confirmados: mudanzas de hogar y oficina (locales, nacionales e internacionales), embalaje, carga y descarga, montaje, retirada de muebles y vaciados con traslado a punto limpio, portes (transportes pequeños).
+- Servicios confirmados: mudanzas de hogar y oficina (locales y nacionales), embalaje, carga y descarga, montaje, retirada de muebles y vaciados con traslado a punto limpio, portes (transportes pequeños).
+- No se hacen mudanzas a otros países (confirmado por el negocio el 29/12/2026): solo España.
 - El guardamuebles ya no se ofrece (diciembre de 2026): no volver a publicarlo.
 - La otra marca de la empresa, C. Simón Transportes (https://csimontransporte.com), lleva el transporte urgente de mercancía. Las dos webs se enlazan.
 - Atención en español e inglés. La web está en español, con una página en inglés (`/en/removals-estepona/`).
@@ -39,7 +40,7 @@ Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje
 
 ## Brand Commitments
 
-- Nombre: Mudanzas C.Simon. Logo: carretilla con casa, naranja sobre azul (`fotos/originales/Logo.jpg`). Camiseta de los operarios: "Transportes y mudanzas · Nacional · Internacional".
+- Nombre: Mudanzas C.Simon. Logo: carretilla con casa, naranja sobre azul (`fotos/originales/Logo.jpg`). Camiseta de los operarios: "Transportes y mudanzas · Nacional · Internacional" (texto antiguo: ya no hacen internacional).
 - Tratamiento de tú. Tono directo, cercano, sin superlativos.
 - Botón flotante redondo de WhatsApp en todas las pantallas (petición expresa).
 
@@ -55,7 +56,7 @@ Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje
 1. Cada página empuja a pedir presupuesto por el canal que prefiera el visitante: formulario, llamada o WhatsApp.
 2. Mostrar el trabajo real (fotos propias) en lugar de prometerlo.
 3. Solo afirmaciones verdaderas: nada de reseñas, cifras o servicios inventados.
-4. Local y cercano: Estepona y la Costa del Sol en primer plano, sin esconder que llegan a toda España y al extranjero.
+4. Local y cercano: Estepona y la Costa del Sol en primer plano, sin esconder que llegan a toda España.
 
 ## Accessibility & Inclusion
 
