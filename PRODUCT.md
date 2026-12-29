@@ -33,7 +33,7 @@ Empresa local y familiar que lo hace todo con el mismo equipo: mudanza, embalaje
 - Servicios confirmados: mudanzas de hogar y oficina (locales, nacionales e internacionales), embalaje, carga y descarga, montaje, retirada de muebles y vaciados con traslado a punto limpio, portes (transportes pequeños).
 - El guardamuebles ya no se ofrece (diciembre de 2026): no volver a publicarlo.
 - La otra marca de la empresa, C. Simón Transportes (https://csimontransporte.com), lleva el transporte urgente de mercancía. Las dos webs se enlazan.
-- Atención en español e inglés. La web está solo en español; una versión en inglés es una decisión abierta.
+- Atención en español e inglés. La web está en español, con una página en inglés (`/en/removals-estepona/`).
 - Sitio estático Eleventy + Tailwind en Vercel; Google Analytics solo tras consentimiento; cabeceras CSP estrictas (todo recurso externo nuevo debe autorizarse).
 - Sin horario publicado. Sin precios publicados.
 

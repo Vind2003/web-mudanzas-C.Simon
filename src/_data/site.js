@@ -38,6 +38,7 @@ module.exports = {
   // Zonas con página propia y resto de municipios donde se trabaja
   zonas: [
     { clave: 'marbella', corto: 'Marbella', texto: 'Marbella y San Pedro Alcántara', url: '/mudanzas-marbella/' },
+    { clave: 'manilva', corto: 'Manilva', texto: 'Manilva, Sabinillas y Casares', url: '/mudanzas-manilva/' },
     { clave: 'malaga', corto: 'Málaga', texto: 'Málaga capital y provincia', url: '/mudanzas-malaga/' },
   ],
   municipios: {

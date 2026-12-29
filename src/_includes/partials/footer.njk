@@ -1,4 +1,7 @@
 {#- Pie común: contacto, servicios, zonas y enlaces legales #}
+{%- if ui.lang == "en" %}
+{%- include "partials/footer-en.njk" %}
+{%- else %}
 {%- from "macros.njk" import estrellas with context -%}
 <footer class="ground-dark mt-auto pb-28 pt-16 md:pb-12">
   <div class="wrap">
@@ -44,6 +47,7 @@
           <li><a href="{{ z.url }}" class="inline-flex min-h-11 items-center text-white"><span class="link">{{ z.corto }}</span></a></li>
           {%- endfor %}
           <li><a href="/#zonas" class="inline-flex min-h-11 items-center text-white"><span class="link">Costa del Sol</span></a></li>
+          <li><a href="{{ ui.otroIdioma.url }}" lang="en" hreflang="en" class="inline-flex min-h-11 items-center text-white"><span class="link">Removals (English)</span></a></li>
         </ul>
       </nav>
 
@@ -61,3 +65,4 @@
     <p class="mt-12 border-t border-white/10 pt-6 text-sm text-slate-400">© {{ site.year }} Mudanzas C.Simon. Todos los derechos reservados.</p>
   </div>
 </footer>
+{%- endif %}

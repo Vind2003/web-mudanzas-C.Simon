@@ -28,6 +28,8 @@ module.exports = {
     '/punto-limpio/',
     '/mudanzas-marbella/',
     '/mudanzas-malaga/',
+    '/mudanzas-manilva/',
+    '/en/removals-estepona/',
     '/aviso-legal/',
     '/politica-privacidad/',
     '/politica-cookies/',

@@ -4,7 +4,7 @@
 {#- Foto optimizada: tamaños del manifiesto (src/_data/fotos.json) y texto alternativo de alts.json -#}
 {% macro foto(nombre, sizes="(min-width: 1024px) 50vw, 100vw", prioridad=false, alt="") -%}
 {%- set f = fotos[nombre] -%}
-<img src="/fotos/web/{{ nombre }}-640.webp" srcset="/fotos/web/{{ nombre }}-640.webp {{ f.w640 }}w{% if f.w960 > f.w640 %}, /fotos/web/{{ nombre }}-960.webp {{ f.w960 }}w{% endif %}{% if f.w1200 > f.w960 %}, /fotos/web/{{ nombre }}-1200.webp {{ f.w1200 }}w{% endif %}" sizes="{{ sizes }}" width="{{ f.w640 }}" height="{{ f.h640 }}" alt="{{ alt or alts[nombre] }}"{% if prioridad %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
+<img src="/fotos/web/{{ nombre }}-640.webp" srcset="/fotos/web/{{ nombre }}-640.webp {{ f.w640 }}w{% if f.w960 > f.w640 %}, /fotos/web/{{ nombre }}-960.webp {{ f.w960 }}w{% endif %}{% if f.w1200 > f.w960 %}, /fotos/web/{{ nombre }}-1200.webp {{ f.w1200 }}w{% endif %}" sizes="{{ sizes }}" width="{{ f.w640 }}" height="{{ f.h640 }}" alt="{{ alt or (altsEn[nombre] if idioma == 'en') or alts[nombre] }}"{% if prioridad %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
 {%- endmacro %}
 
 {#- Flecha de los enlaces y botones; avanza 3 px al pasar el ratón -#}

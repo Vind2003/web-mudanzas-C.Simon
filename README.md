@@ -95,6 +95,10 @@ los datos estructurados sin tocar nada más.
 el pie y en la portada. Escribe contenido propio de esa zona: Google penaliza las páginas de
 ciudad que son copias unas de otras.
 
+**Página en inglés:** `src/removals-estepona.njk` (con `idioma: "en"`). Los textos comunes de la
+cabecera, el formulario y el pie, en los dos idiomas, están en `src/_data/textos.js`; las
+descripciones de las fotos en inglés, en `src/_data/altsEn.json`.
+
 **Configurar el formulario de una página** (variable `contacto`):
 
 ```yaml

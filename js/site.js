@@ -1,5 +1,9 @@
 // Script común de la web. Se carga con "defer", así que el HTML ya está listo.
 (function () {
+  // Textos que escribe este script; la página en inglés lleva <html lang="en">
+  var INGLES = document.documentElement.lang === 'en';
+  function t(es, en) { return INGLES ? en : es; }
+
   // Aviso de cookies: Google Analytics (vía GTM) solo se carga si el usuario acepta.
   // El cargador está en js/consent.js, en el <head> de cada página (window.cargarAnalitica).
   var CLAVE = 'cookies-consentimiento';
@@ -58,15 +62,15 @@
     if (banner) return;
     banner = document.createElement('div');
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'Aviso de cookies');
+    banner.setAttribute('aria-label', t('Aviso de cookies', 'Cookie notice'));
     banner.className = 'fixed inset-x-0 bottom-0 z-[1000] md:p-4';
     banner.innerHTML =
       '<div class="mx-auto max-w-3xl border-t border-line bg-white p-3 text-body shadow-lg md:flex md:items-center md:gap-6 md:rounded-xl md:border md:p-5">' +
-        '<p class="text-sm leading-snug">Si las aceptas, usamos cookies de Google Analytics para contar las visitas. ' +
-        '<a href="/politica-cookies/" class="link-text">Más información<span class="sr-only"> sobre las cookies</span></a></p>' +
+        '<p class="text-sm leading-snug">' + t('Si las aceptas, usamos cookies de Google Analytics para contar las visitas.', 'If you accept, we use Google Analytics cookies to count visits.') + ' ' +
+        '<a href="/politica-cookies/" class="link-text">' + t('Más información<span class="sr-only"> sobre las cookies</span>', 'More information (in Spanish)') + '</a></p>' +
         '<div class="mt-2.5 flex shrink-0 gap-3 md:mt-0">' +
-          '<button type="button" data-consent="rechazadas" class="btn-secondary min-h-11 flex-1 md:flex-none">Rechazar</button>' +
-          '<button type="button" data-consent="aceptadas" class="btn-primary min-h-11 flex-1 md:flex-none">Aceptar</button>' +
+          '<button type="button" data-consent="rechazadas" class="btn-secondary min-h-11 flex-1 md:flex-none">' + t('Rechazar', 'Reject') + '</button>' +
+          '<button type="button" data-consent="aceptadas" class="btn-primary min-h-11 flex-1 md:flex-none">' + t('Aceptar', 'Accept') + '</button>' +
         '</div>' +
       '</div>';
     banner.querySelectorAll('[data-consent]').forEach(function (btn) {
@@ -122,9 +126,9 @@
 
     // Un campo relleno solo con espacios cuenta como vacío
     function error(campo) {
-      if (campo.type === 'checkbox') return campo.checked ? '' : 'Debes aceptar la política de privacidad.';
-      if (!campo.value.trim()) return campo.getAttribute('data-error') || 'Este campo es obligatorio.';
-      return campo.validity.tooLong ? 'El texto es demasiado largo.' : '';
+      if (campo.type === 'checkbox') return campo.checked ? '' : t('Debes aceptar la política de privacidad.', 'Please accept the privacy policy.');
+      if (!campo.value.trim()) return campo.getAttribute('data-error') || t('Este campo es obligatorio.', 'This field is required.');
+      return campo.validity.tooLong ? t('El texto es demasiado largo.', 'The text is too long.') : '';
     }
 
     function marcar(campo) {
@@ -149,7 +153,7 @@
     // Los asteriscos son la negrita de WhatsApp; en el correo y al copiar sobran
     function componer(negrita) {
       var m = negrita ? '*' : '';
-      var lineas = ['Hola, quiero pedir presupuesto desde la web.', '', m + 'Servicio:' + m + ' ' + form.getAttribute('data-wa-asunto')];
+      var lineas = [t('Hola, quiero pedir presupuesto desde la web.', 'Hello, I would like a quote (from your website).'), '', m + t('Servicio:', 'Service:') + m + ' ' + form.getAttribute('data-wa-asunto')];
       form.querySelectorAll('[data-wa]').forEach(function (campo) {
         var valor = campo.value.trim();
         if (valor) lineas.push(m + campo.getAttribute('data-wa') + ':' + m + ' ' + valor);
@@ -165,7 +169,7 @@
 
     function abrirCorreo() {
       window.location.href = 'mailto:' + form.getAttribute('data-correo') +
-        '?subject=' + encodeURIComponent('Presupuesto: ' + form.getAttribute('data-wa-asunto')) +
+        '?subject=' + encodeURIComponent(t('Presupuesto: ', 'Quote: ') + form.getAttribute('data-wa-asunto')) +
         '&body=' + encodeURIComponent(componer(false).replace(/\n/g, '\r\n'));
     }
 
@@ -177,7 +181,7 @@
           caja = document.createElement('textarea');
           caja.readOnly = true;
           caja.className = 'field mt-4 h-40';
-          caja.setAttribute('aria-label', 'Tu mensaje, para copiar');
+          caja.setAttribute('aria-label', t('Tu mensaje, para copiar', 'Your message, to copy'));
           estado.appendChild(caja);
         }
         caja.value = componer(false);
@@ -185,7 +189,7 @@
         caja.select();
       }
       if (!navigator.clipboard) { aMano(); return; }
-      navigator.clipboard.writeText(componer(false)).then(function () { boton.textContent = 'Mensaje copiado'; }, aMano);
+      navigator.clipboard.writeText(componer(false)).then(function () { boton.textContent = t('Mensaje copiado', 'Message copied'); }, aMano);
     }
 
     // Las salidas son botones y no enlaces: Analytics registra la dirección de los enlaces
@@ -194,16 +198,16 @@
       estado.className = 'rounded-lg border border-line bg-sky p-5 text-base text-body';
       estado.setAttribute('role', 'status');
       estado.innerHTML =
-        '<p><strong class="text-ink">Falta un paso: pulsa «Enviar» en ' + (canal === 'correo' ? 'tu correo' : 'WhatsApp') + '.</strong> ' +
-        'Hasta entonces no nos llega nada.</p>' +
-        '<p class="mt-3">¿No se ha abierto? Tu mensaje sigue aquí:</p>' +
+        '<p><strong class="text-ink">' + t('Falta un paso: pulsa «Enviar» en ', 'One more step: press “Send” in ') + (canal === 'correo' ? t('tu correo', 'your email') : 'WhatsApp') + '.</strong> ' +
+        t('Hasta entonces no nos llega nada.', 'We do not receive anything until you do.') + '</p>' +
+        '<p class="mt-3">' + t('¿No se ha abierto? Tu mensaje sigue aquí:', 'Did it not open? Your message is still here:') + '</p>' +
         '<div class="mt-3 grid gap-3">' +
-          '<button type="button" class="btn-secondary" data-salida="whatsapp">Abrir WhatsApp</button>' +
-          '<button type="button" class="btn-secondary" data-salida="correo">Enviar por correo</button>' +
-          '<button type="button" class="btn-secondary" data-salida="copiar">Copiar el mensaje</button>' +
+          '<button type="button" class="btn-secondary" data-salida="whatsapp">' + t('Abrir WhatsApp', 'Open WhatsApp') + '</button>' +
+          '<button type="button" class="btn-secondary" data-salida="correo">' + t('Enviar por correo', 'Send by email') + '</button>' +
+          '<button type="button" class="btn-secondary" data-salida="copiar">' + t('Copiar el mensaje', 'Copy the message') + '</button>' +
         '</div>' +
-        '<p class="mt-4">Nuestro correo: <span class="block break-words font-semibold text-ink">' + form.getAttribute('data-correo') + '</span></p>' +
-        '<p class="mt-2">O llámanos al <a class="link-text whitespace-nowrap" href="tel:+34622115760">622 115 760</a>.</p>';
+        '<p class="mt-4">' + t('Nuestro correo:', 'Our email:') + ' <span class="block break-words font-semibold text-ink">' + form.getAttribute('data-correo') + '</span></p>' +
+        '<p class="mt-2">' + t('O llámanos al', 'Or call us on') + ' <a class="link-text whitespace-nowrap" href="tel:+34622115760">' + t('622 115 760', '+34 622 115 760') + '</a>.</p>';
       estado.focus();
     }
 

@@ -1,0 +1,107 @@
+---
+layout: "layouts/base.njk"
+idioma: "en"
+permalink: "/en/removals-estepona/"
+title: "Removals in Estepona and the Costa del Sol | C.Simon"
+description: "English-speaking removals company in Estepona. House and office moves in Marbella, Manilva, the Costa del Sol and across Spain. Free visit, fixed quote."
+ogImagen: "og-inicio.jpg"
+ogAlt: "Mudanzas C.Simon removal truck"
+nav: "en"
+waTexto: "Hello, I would like a quote for a removal"
+esquema:
+  tipo: "servicio"
+  nombre: "Removals in Estepona"
+hero:
+  titulo: "Removals in Estepona and the Costa del Sol"
+  texto: "We are a family removals company based in Estepona. We pack, load, move, unload and put your furniture back together, along the coast, anywhere in Spain or abroad."
+  foto: "camion-lateral"
+servicios:
+  - t: "House and office removals"
+    d: "Apartments, villas and offices. We take the furniture apart, move it and put it back together in your new home."
+  - t: "Packing"
+    d: "Strong boxes, padded blankets and bubble wrap. We wrap fragile things one by one."
+  - t: "Small moves"
+    d: "A sofa, a few boxes or a motorbike. You do not need a full house move to call us."
+  - t: "Clearances and old furniture"
+    d: "We empty apartments, storage rooms and business premises, and take what you do not want to an authorised recycling centre."
+pasos:
+  - t: "Tell us what you need"
+    d: "By phone, WhatsApp or the form below, in English. We reply within 24 hours."
+  - t: "Free visit and fixed quote"
+    d: "We look at your home at no cost and give you a price that does not change."
+  - t: "We do the move"
+    d: "Taking furniture apart, packing, loading, transport, unloading and assembly."
+faqTitulo: "Questions about moving in Estepona"
+faq:
+  - p: "Do you speak English?"
+    r: "Yes. You can phone us, send a WhatsApp or write an email in English."
+  - p: "How much does a removal in Estepona cost?"
+    r: "It depends on how much there is to move, the distance, the floors and whether you need packing. We visit your home for free and give you a fixed quote before you decide."
+  - p: "Do you do removals from Estepona to the UK?"
+    r: "We do international removals. For the UK, send us both addresses, your dates and a list of what you are moving. We will tell you if we can do it and how much it costs."
+  - p: "Do you load and unload?"
+    r: "Yes. We load at your old home, unload at the new one and leave the furniture assembled."
+  - p: "Do you offer storage?"
+    r: "No, we do not offer storage. We move your things straight from one address to the other."
+contacto:
+  titulo: "Get a quote for your removal"
+  textos:
+    - "Tell us where you are moving from and to. We reply within 24 hours, in English."
+  asunto: "Removal (English)"
+  vivienda: true
+  foto: "camion-lleno"
+  extra:
+    id: "ruta"
+    nombre: "route"
+    etiqueta: "Moving from and to"
+    placeholder: "E.g. from Estepona to Marbella"
+  mensaje:
+    etiqueta: "Details"
+    placeholder: "Is there a lift? Do you need packing?"
+---
+{%- from "macros.njk" import foto, galeria, filas, icono with context -%}
+
+    <section class="section ground-surface" id="services">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
+        <div class="lg:col-span-6 lg:pr-12">
+          <h2>What we can do for you</h2>
+          <p class="lead mt-5">The whole move or just part of it, with the same team from start to finish.</p>
+          <div class="mt-10">{{ filas(servicios) }}</div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="frame aspect-[4/5] lg:aspect-[5/6]">{{ foto("camion-lleno-trabajador", "(min-width: 1024px) 40vw, 100vw") }}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How your move works</h2>
+        </div>
+        {% include "partials/pasos.njk" %}
+        <div class="mt-12 md:mt-14">{{ galeria(["embalaje-mueblesgrandes", "camion-detras", "trabajador-montando-cama", "camion-dentro-ordenado"]) }}</div>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="areas">
+      <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-6">
+        <div class="lg:col-span-5 lg:pr-10">
+          <h2>Where we work</h2>
+          <p class="lead mt-5">We leave from Estepona and work along the whole coast as far as Málaga. We also move homes to any other part of Spain and to other countries.</p>
+          <p class="mt-6"><a href="{{ site.resenas }}" target="_blank" rel="noopener" class="link-text">Read our {{ site.googleOpiniones }} Google reviews<span class="sr-only"> (opens in a new tab)</span></a></p>
+        </div>
+        <div class="grid gap-5 lg:col-span-6 lg:col-start-7">
+          {%- for grupo in [{ t: "Estepona and nearby", m: site.municipios.cercanos }, { t: "Rest of the Costa del Sol", m: site.municipios.costa }] %}
+          <div class="card p-7">
+            <h3>{{ grupo.t }}</h3>
+            <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-base sm:gap-x-6 sm:text-lg">
+              {%- for m in grupo.m %}
+              <li class="flex items-center gap-2">{{ icono("check", "h-4 w-4 shrink-0 text-primary") }}{{ m }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>

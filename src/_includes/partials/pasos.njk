@@ -8,7 +8,7 @@
   {%- for paso in lista %}
   <li class="card p-7">
     <span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-lg font-bold text-white" aria-hidden="true">{{ loop.index }}</span>
-    <h3 class="mt-5"><span class="sr-only">Paso {{ loop.index }}: </span>{{ paso.t }}</h3>
+    <h3 class="mt-5"><span class="sr-only">{{ ui.paso }} {{ loop.index }}: </span>{{ paso.t }}</h3>
     <p class="mt-2">{{ paso.d }}</p>
   </li>
   {%- endfor %}

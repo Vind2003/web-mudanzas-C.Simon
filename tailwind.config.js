@@ -6,7 +6,7 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        menu: '1200px',        // desde aquí el menú completo cabe en una línea de la cabecera
+        menu: '1250px',        // desde aquí el menú completo cabe en una línea de la cabecera
         // móviles de poca altura: el primer bloque se compacta para que se vean los botones
         bajo: { raw: '(max-width: 767px) and (max-height: 740px)' },
       },

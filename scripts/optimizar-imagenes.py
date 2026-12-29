@@ -72,6 +72,7 @@ OG = {  # imagen para compartir (WhatsApp, Facebook...) de cada página
     "punto-limpio": "PuntoLimpio-furgoneta.jpg",
     "marbella": "Camion-Detras.jpg",
     "malaga": "Camion-lleno-Trabajador.jpg",
+    "manilva": "Furgoneta-por-delante.jpg",
 }
 
 
